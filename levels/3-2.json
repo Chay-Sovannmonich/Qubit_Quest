@@ -1,0 +1,52 @@
+{
+  "id": "3-2",
+  "name": "Opposites Attract",
+  "world": 3,
+  "qubits": 2,
+  "start": "00",
+  "target": {
+    "amplitudes": [
+      0,
+      0.70710678,
+      0.70710678,
+      0
+    ]
+  },
+  "gates": {
+    "H": 1,
+    "CNOT": 1,
+    "X": 1
+  },
+  "par": 3,
+  "intro": "Entangle the qubits so they always DISagree: 01 or 10.",
+  "hints": [
+    "Start by building a Bell pair.",
+    "Then flip one qubit so agreeing becomes disagreeing.",
+    "H on 0, CNOT 0 to 1, X on 1."
+  ],
+  "learned": "Another Bell state. Entangled qubits can be perfectly anti-correlated, not just matching.",
+  "explain": "H and CNOT make the Bell pair (|00> + |11>)/sqrt2. X on qubit 1 then flips its bit in both parts: |00> becomes |01> and |11> becomes |10>. Still entangled, but now always opposite.",
+  "solution": [
+    {
+      "gate": "H",
+      "targets": [
+        0
+      ]
+    },
+    {
+      "gate": "CNOT",
+      "controls": [
+        0
+      ],
+      "targets": [
+        1
+      ]
+    },
+    {
+      "gate": "X",
+      "targets": [
+        1
+      ]
+    }
+  ]
+}

@@ -24,6 +24,7 @@
     "H on qubit 0, then CNOT from 0 to 1."
   ],
   "learned": "This is a Bell state, the simplest entangled pair. Each arrow shrinks to the centre: neither qubit has a state of its own.",
+  "explain": "H on qubit 0 gives (|00> + |10>)/sqrt2. CNOT flips qubit 1 only when qubit 0 is 1, turning |10> into |11>. In (|00> + |11>)/sqrt2, measuring one qubit instantly tells you the other.",
   "solution": [
     {
       "gate": "H",

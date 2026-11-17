@@ -19,6 +19,7 @@
     "H on both qubits, then ORACLE, then DIFFUSION."
   ],
   "learned": "This is Grover's search. With 4 items, one round always finds the marked one.",
+  "explain": "H on both qubits makes every card 25%. The oracle flips the sign of |10>. Diffusion reflects each amplitude about the average (1/4): the three +1/2 amplitudes drop to 0 and the marked -1/2 rises to 1.",
   "solution": [
     {
       "gate": "H",

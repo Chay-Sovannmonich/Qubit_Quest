@@ -133,3 +133,37 @@ def test_fidelity_ignores_global_phase_and_scores_half_way():
     assert fidelity(-1j * ONE, ONE) == pytest.approx(1)
     assert fidelity(PLUS, ONE) == pytest.approx(0.5)
     assert fidelity(ZERO, ONE) == pytest.approx(0)
+
+
+# ---------- partial steps (used for gate animations) ----------
+from quantum.simulator import partial_step  # noqa: E402
+
+PARTIAL_CASES = [
+    (ZERO, g("X", 0)), (ZERO, g("H", 0)), (PLUS, g("S", 0)), (ONE, g("Y", 0)),
+    (np.array([SQ2, 0, SQ2, 0], dtype=complex), {"gate": "CNOT", "controls": [0], "targets": [1]}),
+    (np.full(4, 0.5, dtype=complex), {"gate": "ORACLE", "marked": "10"}),
+    (np.array([0.5, 0.5, -0.5, 0.5], dtype=complex), {"gate": "DIFFUSION"}),
+    (initial_state(3, "101"), {"gate": "SWAP", "targets": [0, 2]}),
+]
+
+
+@pytest.mark.parametrize("state,step", PARTIAL_CASES)
+def test_partial_step_ends_match_the_full_gate(state, step):
+    assert fidelity(partial_step(state, step, 0), state) > 1 - 1e-9
+    assert fidelity(partial_step(state, step, 1), apply_step(state, step)) > 1 - 1e-9
+
+
+@pytest.mark.parametrize("state,step", PARTIAL_CASES)
+def test_two_half_steps_make_a_whole_one(state, step):
+    from quantum.simulator import step_unitary
+    half = step_unitary(step, int(np.log2(len(state))))
+    vals, vecs = np.linalg.eig(half)
+    root = vecs @ np.diag(vals ** 0.5) @ np.linalg.inv(vecs)
+    mid = partial_step(state, step, 0.5)
+    assert abs(np.linalg.norm(mid) - 1) < 1e-9
+    assert fidelity(root @ mid, apply_step(state, step)) > 1 - 1e-9
+
+
+def test_half_an_x_gate_points_the_arrow_at_the_equator():
+    x, y, z = bloch_vector(partial_step(ZERO, g("X", 0), 0.5), 0)
+    assert abs(z) < 1e-9 and abs(x) < 1e-9 and abs(abs(y) - 1) < 1e-9   # rotated about x: through +-y

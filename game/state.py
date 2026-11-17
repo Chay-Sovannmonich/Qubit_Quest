@@ -26,6 +26,9 @@ class GameState:
     def __init__(self, levels: list[Level], start_index: int = 0):
         self.levels = levels
         self.best: dict[str, int] = {}          # level id -> best stars earned (cleared levels only)
+        self.best_score: dict[str, int] = {}    # level id -> best score
+        self.last_score = 0
+        self.new_best = False
         self.index = start_index
         self.load(start_index)
 
@@ -141,8 +144,18 @@ class GameState:
         if self.result.cleared:
             lid = self.level.id
             self.best[lid] = max(self.best.get(lid, 0), self.result.stars)
+            self.last_score = self.score(self.result)
+            self.new_best = self.last_score > self.best_score.get(lid, 0)
+            if self.new_best:
+                self.best_score[lid] = self.last_score
             self.message +=f"  {'*' * self.result.stars}  {self.level.learned}"
         return self.result
+
+    def score(self, result: Result) -> int:
+        """1000 per star, plus 500 for every gate you came in under twice the level's par."""
+        if not result.cleared:
+            return 0
+        return 1000 * result.stars + 500 * max(0, 2 * self.level.par - len(self.circuit))
 
     def hint(self) -> str:
         if self.hints_used < len(self.level.hints):

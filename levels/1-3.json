@@ -1,0 +1,30 @@
+{
+  "id": "1-3",
+  "name": "Trade Places",
+  "world": 1,
+  "qubits": 2,
+  "start": "10",
+  "target": "01",
+  "gates": {
+    "SWAP": 1,
+    "X": 2
+  },
+  "par": 1,
+  "intro": "Qubit 0 is 1 and qubit 1 is 0. Make them trade, in as few gates as you can.",
+  "hints": [
+    "Two X gates work, but cost two moves.",
+    "Is there one gate that touches both wires?",
+    "Use SWAP on qubits 0 and 1."
+  ],
+  "learned": "SWAP exchanges the states of two qubits. It moves whole states, not just 0s and 1s.",
+  "explain": "SWAP exchanges qubit 0 and qubit 1, so |10> reads |01>. Two X gates reach the same state, but SWAP does it with one gate, which is why par is 1.",
+  "solution": [
+    {
+      "gate": "SWAP",
+      "targets": [
+        0,
+        1
+      ]
+    }
+  ]
+}

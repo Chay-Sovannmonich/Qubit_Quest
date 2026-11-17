@@ -27,6 +27,7 @@
     "Use Z. H, Z, H would not work here: try it and see where the arrow goes."
   ],
   "learned": "Z changes the phase. On the sphere it is a half-turn around the z-axis.",
+  "explain": "|+> and |-> have the same 50/50 bars; only the sign of the |1> amplitude differs. Z multiplies |1> by -1, so the bars stay put, their colour (phase) changes, and the arrow spins half way round the equator.",
   "solution": [
     {
       "gate": "Z",

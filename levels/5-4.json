@@ -1,0 +1,91 @@
+{
+  "id": "5-4",
+  "name": "The Vault Door",
+  "world": 5,
+  "qubits": 3,
+  "start": "000",
+  "target": {
+    "amplitudes": [
+      -0.08838835,
+      -0.08838835,
+      -0.08838835,
+      -0.08838835,
+      -0.08838835,
+      -0.08838835,
+      -0.08838835,
+      0.97227182
+    ]
+  },
+  "gates": {
+    "H": 7,
+    "TOFFOLI": 2,
+    "DIFFUSION": 2
+  },
+  "par": 9,
+  "intro": "Final vault: 8 cards, the prize is |111>, and you must build the oracle. Match the teal outline (about 95%).",
+  "hints": [
+    "With 8 cards one round is not enough: you need oracle + diffusion twice. A third round would overshoot.",
+    "H, TOFFOLI, H on qubit 2 flips the sign of |111>. Two H gates in a row cancel, so drop them to make par.",
+    "H 0, H 1, TOFFOLI (0,1 to 2), H 2, DIFFUSION, H 2, TOFFOLI, H 2, DIFFUSION."
+  ],
+  "learned": "You built Grover's search from scratch. N cards need about (pi/4)*sqrt(N) rounds, and too many rounds make it worse.",
+  "explain": "H, TOFFOLI, H on qubit 2 flips the sign of |111> only. Each oracle + diffusion round turns the state toward |111>: 1 round gives 78%, 2 rounds 95%, 3 overshoot to 33%. Two H gates in a row cancel, trimming 11 gates to 9.",
+  "solution": [
+    {
+      "gate": "H",
+      "targets": [
+        0
+      ]
+    },
+    {
+      "gate": "H",
+      "targets": [
+        1
+      ]
+    },
+    {
+      "gate": "TOFFOLI",
+      "controls": [
+        0,
+        1
+      ],
+      "targets": [
+        2
+      ]
+    },
+    {
+      "gate": "H",
+      "targets": [
+        2
+      ]
+    },
+    {
+      "gate": "DIFFUSION"
+    },
+    {
+      "gate": "H",
+      "targets": [
+        2
+      ]
+    },
+    {
+      "gate": "TOFFOLI",
+      "controls": [
+        0,
+        1
+      ],
+      "targets": [
+        2
+      ]
+    },
+    {
+      "gate": "H",
+      "targets": [
+        2
+      ]
+    },
+    {
+      "gate": "DIFFUSION"
+    }
+  ]
+}

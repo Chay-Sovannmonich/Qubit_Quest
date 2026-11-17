@@ -1,0 +1,34 @@
+{
+  "id": "1-2",
+  "name": "Double Flip",
+  "world": 1,
+  "qubits": 2,
+  "start": "00",
+  "target": "11",
+  "gates": {
+    "X": 2
+  },
+  "par": 2,
+  "intro": "Now there are two arrows. Point both of them down.",
+  "hints": [
+    "Each qubit has its own wire.",
+    "One X only flips the qubit you put it on.",
+    "X on qubit 0, then X on qubit 1."
+  ],
+  "learned": "Gates act on one qubit at a time. Flipping both qubits takes one X each.",
+  "explain": "Two qubits give four bars: |00>, |01>, |10>, |11>. X on qubit 0 moves the chance from |00> to |10>, then X on qubit 1 moves it on to |11>. Each X only turns its own arrow.",
+  "solution": [
+    {
+      "gate": "X",
+      "targets": [
+        0
+      ]
+    },
+    {
+      "gate": "X",
+      "targets": [
+        1
+      ]
+    }
+  ]
+}

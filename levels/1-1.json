@@ -16,6 +16,7 @@
     "Use X."
   ],
   "learned": "X flips |0> and |1>, like a NOT gate. On the sphere it is a half-turn around the x-axis.",
+  "explain": "The arrow starts at |0>, the top. X swaps the amplitudes of |0> and |1>, so all the chance moves to |1> and the arrow swings half a turn to the bottom.",
   "solution": [
     {
       "gate": "X",

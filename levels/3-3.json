@@ -1,0 +1,57 @@
+{
+  "id": "3-3",
+  "name": "No CNOT Allowed",
+  "world": 3,
+  "qubits": 2,
+  "start": "00",
+  "target": {
+    "amplitudes": [
+      0.70710678,
+      0,
+      0,
+      0.70710678
+    ]
+  },
+  "gates": {
+    "H": 3,
+    "CZ": 1
+  },
+  "par": 4,
+  "intro": "Make a Bell pair again, but this time there is no CNOT. Only H and CZ.",
+  "hints": [
+    "CZ flips the phase of |11>. You can't see a phase until something turns it into a bit flip.",
+    "H turns a phase flip into a bit flip. Sandwich the target qubit.",
+    "H on 0, H on 1, CZ, H on 1."
+  ],
+  "learned": "H, CZ, H on the target is exactly a CNOT. Gates can be built from other gates.",
+  "explain": "H on both qubits gives an equal mix of all four states. CZ puts a minus sign on |11> only. H on qubit 1 turns that phase difference into a bit difference, leaving (|00> + |11>)/sqrt2.",
+  "solution": [
+    {
+      "gate": "H",
+      "targets": [
+        0
+      ]
+    },
+    {
+      "gate": "H",
+      "targets": [
+        1
+      ]
+    },
+    {
+      "gate": "CZ",
+      "controls": [
+        0
+      ],
+      "targets": [
+        1
+      ]
+    },
+    {
+      "gate": "H",
+      "targets": [
+        1
+      ]
+    }
+  ]
+}

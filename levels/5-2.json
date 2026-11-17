@@ -1,0 +1,48 @@
+{
+  "id": "5-2",
+  "name": "Homemade Oracle",
+  "world": 5,
+  "qubits": 2,
+  "start": "00",
+  "target": "11",
+  "gates": {
+    "H": 2,
+    "CZ": 1,
+    "DIFFUSION": 1
+  },
+  "par": 4,
+  "intro": "Find the card at |11>. The oracle is gone, so build your own.",
+  "hints": [
+    "An oracle just flips the sign of the marked card.",
+    "Which gate flips the sign of |11> and nothing else?",
+    "H on both, CZ, then DIFFUSION."
+  ],
+  "learned": "An oracle is not magic: for |11> it is just a CZ gate.",
+  "explain": "Grover only needs the marked card's amplitude to change sign. CZ multiplies |11> by -1 and leaves the rest alone, so it is exactly an oracle for |11>. Diffusion then lifts |11> to 100%.",
+  "solution": [
+    {
+      "gate": "H",
+      "targets": [
+        0
+      ]
+    },
+    {
+      "gate": "H",
+      "targets": [
+        1
+      ]
+    },
+    {
+      "gate": "CZ",
+      "controls": [
+        0
+      ],
+      "targets": [
+        1
+      ]
+    },
+    {
+      "gate": "DIFFUSION"
+    }
+  ]
+}

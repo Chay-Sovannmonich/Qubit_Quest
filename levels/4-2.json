@@ -28,6 +28,7 @@
     "H on 0, CNOT 0 to 1, CNOT 1 to 2."
   ],
   "learned": "This is a GHZ state: three qubits entangled together.",
+  "explain": "H and CNOT make a Bell pair on qubits 0 and 1. A CNOT from qubit 1 to qubit 2 passes the agreement on: |000> stays, |110> becomes |111>. Now all three qubits always agree.",
   "solution": [
     {
       "gate": "H",

@@ -80,8 +80,22 @@ def test_only_world_one_is_unlocked_at_start():
 
 def test_clearing_a_world_unlocks_the_next():
     gs = state_at("1-1")
-    gs.select_gate("X")
-    assert gs.run().cleared
-    assert gs.world_progress(1) == (1, 1, 3, 3)
+    world1 = gs.world_level_indexes(1)
+    for i in world1:
+        assert not gs.world_unlocked(2)
+        gs.load(i)
+        gs.circuit = list(gs.level.solution)
+        assert gs.run().cleared
+    n = len(world1)
+    assert gs.world_progress(1) == (n, n, 3 * n, 3 * n)
     assert gs.world_unlocked(2) and not gs.world_unlocked(3)
-    assert gs.enter_world(2) and gs.level.id == "2-3"
+    assert gs.enter_world(2) and gs.level.id == "2-1"
+
+
+def test_clearing_gives_a_score_and_tracks_the_best():
+    gs = state_at("1-1")
+    gs.select_gate("X")
+    gs.run()
+    assert gs.last_score == 1000 * 3 + 500 * (2 * gs.level.par - 1) and gs.new_best
+    gs.run()                                   # same score again is not a new best
+    assert not gs.new_best

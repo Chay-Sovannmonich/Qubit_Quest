@@ -132,6 +132,27 @@ def apply_step(state: np.ndarray, step: dict) -> np.ndarray:
     raise ValueError(f"unknown gate {gate}")
 
 
+def step_unitary(step: dict, n_qubits: int) -> np.ndarray:
+    """The full 2**n x 2**n matrix of one circuit step (built by applying it to each basis state)."""
+    basis = np.eye(2**n_qubits, dtype=complex)
+    return np.array([apply_step(basis[k], step) for k in range(2**n_qubits)]).T
+
+
+def partial_step(state: np.ndarray, step: dict, p: float) -> np.ndarray:
+    """The state a fraction p (0..1) of the way through a step: applies U**p.
+
+    Used for animation, so an X gate really swings the Bloch arrow half a turn around the
+    x-axis, H swings it around the x+z diagonal, and CNOT entangles the qubits gradually.
+    """
+    if p <= 0:
+        return np.asarray(state, dtype=complex).copy()
+    if p >= 1:
+        return apply_step(state, step)
+    vals, vecs = np.linalg.eig(step_unitary(step, n_qubits_of(state)))
+    out = vecs @ np.diag(vals ** p) @ np.linalg.solve(vecs, state)
+    return out / np.linalg.norm(out)
+
+
 def run_circuit(start: np.ndarray, circuit: list[dict]) -> np.ndarray:
     """Run every step in order and return the final state."""
     state = np.asarray(start, dtype=complex)

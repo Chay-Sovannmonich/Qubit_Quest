@@ -67,12 +67,12 @@ Copy a file in `levels/`, give it a new `id` like `2-5`, and fill in:
 
 ## What's here and what's next
 
-Done: simulator with tests, 6 sample levels (one per idea: 1-1, 2-3, 2-4, 3-1, 4-2, 5-1),
-win check and stars, a playable Pygame screen.
+Done: simulator with tests, 18 levels across 5 worlds (each teaches one new idea; World 5 ends
+with 5-4 "The Vault Door", the hardest level), win check and stars, a playable Pygame screen.
 
 Suggested next steps for the team:
 
-* **Developer 1 (core):** write the rest of the 15-20 levels; add a level-select / save file for stars.
+* **Developer 1 (core):** add a level-select / save file for stars.
 * **Developer 2 (visuals):** smooth arrow animation between gates; let the player drag to rotate
   the sphere; nicer amplitude bars.
 * **Developer 3 (UI):** drag-and-drop instead of click-to-place; menus; the "show the math" panel;

@@ -32,6 +32,11 @@ def test_level_has_three_hints(level: Level):
     assert len(level.hints) == 3
 
 
+@pytest.mark.parametrize("level", LEVELS, ids=lambda lv: lv.id)
+def test_level_has_an_explanation_for_the_info_button(level: Level):
+    assert level.explain.strip()
+
+
 def test_stars():
     lv = next(l for l in LEVELS if l.id == "2-4")
     long_way = [{"gate": "H", "targets": [0]}, {"gate": "Z", "targets": [0]}, {"gate": "H", "targets": [0]}]

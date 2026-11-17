@@ -47,6 +47,7 @@ class Level:
     hints: list[str] = field(default_factory=list)
     intro: str = ""
     learned: str = ""
+    explain: str = ""              # shown by the info button on the "Level Cleared!" panel
     oracle: str | None = None      # marked item for Grover levels
     solution: list[dict] = field(default_factory=list)  # hidden; used by tests
 
@@ -58,7 +59,7 @@ class Level:
             id=data["id"], name=data["name"], world=data["world"], qubits=n,
             start=parse_state(data["start"], n), target=parse_state(data["target"], n),
             gates=data["gates"], par=data["par"], hints=data.get("hints", []),
-            intro=data.get("intro", ""), learned=data.get("learned", ""),
+            intro=data.get("intro", ""), learned=data.get("learned", ""), explain=data.get("explain", ""),
             oracle=data.get("oracle"), solution=data.get("solution", []),
         )
 

@@ -1,0 +1,43 @@
+{
+  "id": "2-5",
+  "name": "Quarter Turn",
+  "world": 2,
+  "qubits": 1,
+  "start": {
+    "amplitudes": [
+      0.70710678,
+      0.70710678
+    ]
+  },
+  "target": {
+    "amplitudes": [
+      0.70710678,
+      [
+        0,
+        0.70710678
+      ]
+    ]
+  },
+  "gates": {
+    "S": 1,
+    "T": 2,
+    "Z": 1
+  },
+  "par": 1,
+  "intro": "Turn the arrow a quarter of the way round the equator, from |+> to |+i>.",
+  "hints": [
+    "Z is a half turn: too far.",
+    "T is an eighth of a turn. Two of them work, but one gate is better.",
+    "Use S."
+  ],
+  "learned": "S is a quarter turn around the z-axis, and two T gates make one S.",
+  "explain": "S multiplies the |1> amplitude by i, a quarter turn of phase, so |+> becomes (|0> + i|1>)/sqrt2. T is an eighth turn, so T twice equals S: also correct, but it costs an extra gate.",
+  "solution": [
+    {
+      "gate": "S",
+      "targets": [
+        0
+      ]
+    }
+  ]
+}

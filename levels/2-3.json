@@ -22,6 +22,7 @@
     "Use H."
   ],
   "learned": "H puts a qubit in an equal superposition. On the sphere, superposition states sit on the equator.",
+  "explain": "H turns |0> into (|0> + |1>)/sqrt2: a 50/50 split with both amplitudes positive. On the sphere that is a quarter turn from the top down to the equator, pointing at |+>.",
   "solution": [
     {
       "gate": "H",
