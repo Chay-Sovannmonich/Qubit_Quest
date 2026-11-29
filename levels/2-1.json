@@ -1,0 +1,34 @@
+{
+  "id": "2-1",
+  "name": "Round Trip",
+  "world": 2,
+  "qubits": 1,
+  "start": {
+    "amplitudes": [
+      0.70710678,
+      0.70710678
+    ]
+  },
+  "target": "0",
+  "gates": {
+    "H": 1,
+    "X": 1
+  },
+  "par": 1,
+  "intro": "The arrow is on the equator at |+>. Bring it home to the top.",
+  "hints": [
+    "X does nothing to |+>. Try it and watch.",
+    "Which gate put the arrow on the equator to begin with?",
+    "Use H: it undoes itself."
+  ],
+  "learned": "H is its own undo: applying it twice gets you back where you started.",
+  "explain": "|+> is (|0> + |1>)/sqrt2. H turns |0> into |+> and |+> back into |0>: doing H twice is the same as doing nothing. X just swaps the two equal halves of |+>, so it changes nothing.",
+  "solution": [
+    {
+      "gate": "H",
+      "targets": [
+        0
+      ]
+    }
+  ]
+}

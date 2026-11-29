@@ -1,0 +1,62 @@
+{
+  "id": "4-3",
+  "name": "Pass It On",
+  "world": 4,
+  "qubits": 3,
+  "start": {
+    "amplitudes": [
+      0.70710678,
+      0,
+      0,
+      0,
+      0.70710678,
+      0,
+      0,
+      0
+    ]
+  },
+  "target": {
+    "amplitudes": [
+      0.70710678,
+      0.70710678,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "gates": {
+    "CNOT": 3
+  },
+  "par": 2,
+  "intro": "Move qubit 0's superposition over to qubit 2. There is no SWAP here.",
+  "hints": [
+    "CNOT copies a 1 onto its target. Then use it the other way round.",
+    "First let qubit 0 control qubit 2, then let qubit 2 control qubit 0.",
+    "CNOT 0 to 2, then CNOT 2 to 0."
+  ],
+  "learned": "Two CNOTs can hand a qubit's state to an empty neighbour (three make a full SWAP).",
+  "explain": "Start: (|000> + |100>)/sqrt2. CNOT 0 to 2 turns |100> into |101>. CNOT 2 to 0 then clears qubit 0 wherever qubit 2 is 1, so |101> becomes |001>. Qubit 2 now holds the superposition.",
+  "solution": [
+    {
+      "gate": "CNOT",
+      "controls": [
+        0
+      ],
+      "targets": [
+        2
+      ]
+    },
+    {
+      "gate": "CNOT",
+      "controls": [
+        2
+      ],
+      "targets": [
+        0
+      ]
+    }
+  ]
+}

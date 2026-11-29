@@ -1,0 +1,61 @@
+{
+  "id": "5-3",
+  "name": "Master Key",
+  "world": 5,
+  "qubits": 2,
+  "start": "00",
+  "target": "01",
+  "gates": {
+    "H": 2,
+    "X": 2,
+    "CZ": 1,
+    "DIFFUSION": 1
+  },
+  "par": 6,
+  "intro": "Now the card is at |01>, but CZ only marks |11>. Re-cut the key.",
+  "hints": [
+    "CZ marks |11>. Can you make |01> look like |11> for a moment?",
+    "X on qubit 0 swaps |01> and |11>. Put it back afterwards.",
+    "H on both, X on 0, CZ, X on 0, DIFFUSION."
+  ],
+  "learned": "Wrap an oracle in X gates to mark any card you like. Real Grover oracles are built this way.",
+  "explain": "X on qubit 0 swaps |01> and |11>, so CZ's sign flip lands on what was |01>. The second X swaps everything back, leaving a minus sign on |01> only. Diffusion finishes the job.",
+  "solution": [
+    {
+      "gate": "H",
+      "targets": [
+        0
+      ]
+    },
+    {
+      "gate": "H",
+      "targets": [
+        1
+      ]
+    },
+    {
+      "gate": "X",
+      "targets": [
+        0
+      ]
+    },
+    {
+      "gate": "CZ",
+      "controls": [
+        0
+      ],
+      "targets": [
+        1
+      ]
+    },
+    {
+      "gate": "X",
+      "targets": [
+        0
+      ]
+    },
+    {
+      "gate": "DIFFUSION"
+    }
+  ]
+}

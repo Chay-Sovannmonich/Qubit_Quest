@@ -1,0 +1,40 @@
+{
+  "id": "2-2",
+  "name": "Order Matters",
+  "world": 2,
+  "qubits": 1,
+  "start": "0",
+  "target": {
+    "amplitudes": [
+      0.70710678,
+      -0.70710678
+    ]
+  },
+  "gates": {
+    "X": 1,
+    "H": 1
+  },
+  "par": 2,
+  "intro": "Reach |->, the back of the equator, with one X and one H.",
+  "hints": [
+    "H then X lands on |+>, not |->.",
+    "H sends |1> somewhere different from |0>.",
+    "X first, then H."
+  ],
+  "learned": "The order of gates matters. H|0> = |+> but H|1> = |->.",
+  "explain": "X turns |0> into |1>, then H turns |1> into (|0> - |1>)/sqrt2 = |->. The other order fails: H makes |+>, and X leaves |+> unchanged. Same gates, different order, different answer.",
+  "solution": [
+    {
+      "gate": "X",
+      "targets": [
+        0
+      ]
+    },
+    {
+      "gate": "H",
+      "targets": [
+        0
+      ]
+    }
+  ]
+}

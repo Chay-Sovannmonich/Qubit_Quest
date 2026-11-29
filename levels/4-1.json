@@ -1,0 +1,56 @@
+{
+  "id": "4-1",
+  "name": "Quantum AND",
+  "world": 4,
+  "qubits": 3,
+  "start": "000",
+  "target": {
+    "amplitudes": [
+      0.5,
+      0,
+      0.5,
+      0,
+      0.5,
+      0,
+      0,
+      0.5
+    ]
+  },
+  "gates": {
+    "H": 2,
+    "TOFFOLI": 1
+  },
+  "par": 3,
+  "intro": "Make qubit 2 hold (qubit 0 AND qubit 1), for every input at once.",
+  "hints": [
+    "Put qubits 0 and 1 into superposition so all four inputs are present.",
+    "TOFFOLI flips its target only when both controls are 1.",
+    "H on 0, H on 1, TOFFOLI with controls 0 and 1, target 2."
+  ],
+  "learned": "TOFFOLI is a reversible AND. Run on a superposition, it computes every answer at once.",
+  "explain": "H on qubits 0 and 1 creates all four inputs at once, with qubit 2 at 0. TOFFOLI flips qubit 2 only for input 11, so the bars are |000>, |010>, |100> and |111>: qubit 2 is 1 exactly when both inputs are 1.",
+  "solution": [
+    {
+      "gate": "H",
+      "targets": [
+        0
+      ]
+    },
+    {
+      "gate": "H",
+      "targets": [
+        1
+      ]
+    },
+    {
+      "gate": "TOFFOLI",
+      "controls": [
+        0,
+        1
+      ],
+      "targets": [
+        2
+      ]
+    }
+  ]
+}

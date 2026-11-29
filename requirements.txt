@@ -1,0 +1,4 @@
+numpy>=1.24
+pygame-ce>=2.4  # drop-in replacement for pygame; required by pygbag for the browser build
+pytest>=7
+qiskit>=1.0  # optional: only for tests/test_against_qiskit.py
