@@ -6,6 +6,7 @@ underneath.  Any key or click skips the animation; a second press starts the gam
 """
 from __future__ import annotations
 
+import asyncio
 import math
 import random
 
@@ -149,7 +150,7 @@ class Intro:
         self.screen.blit(lay, (0, 0))
 
     # ---------- loop ----------
-    def run(self) -> bool:
+    async def run(self) -> bool:
         """Play the intro. Returns True to start the game, False if the player quit."""
         t, leaving = 0.0, None
         while True:
@@ -175,3 +176,4 @@ class Intro:
                     return True
             pygame.display.flip()
             t += self.clock.tick(60) / 1000
+            await asyncio.sleep(0)   # give control back to the browser each frame (pygbag)

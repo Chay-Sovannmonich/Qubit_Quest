@@ -9,6 +9,7 @@ Controls
 """
 from __future__ import annotations
 
+import asyncio
 import cmath
 import math
 
@@ -237,7 +238,8 @@ class App:
         for line in wrap(self.small, s.message, W - 48)[:3]:
             text(scr, self.small, line, (24, y), GOLD if s.result and s.result.cleared else INK)
             y += 20
-        text(scr, self.small, "Enter run  |  Backspace undo  |  R reset  |  H hint  |  N next level  |  Esc world map", (24, H - 22), QUIET)
+        text(scr, self.small, "Run (Enter)   |   Undo (Backspace)   |   Reset (R)   |   Hint (H)   |   Next level (N)   |   World map (Esc)",
+             (W // 2, H - 14), INK, center=True)
         if self.panel and self.panel.is_open:
             self.panel.draw(scr, self.t)
         pygame.display.flip()
@@ -328,10 +330,10 @@ class App:
         text(scr, self.small, name, (int(cx + 30 + 14 * smooth(k)), wire_y[min(wires)] - 28), mix(GOLD, BG, smooth(k)))
 
     # ---------- main loop ----------
-    def run(self):
+    async def run(self):
         if self.intro:
             from game.intro import Intro  # imported here: intro.py reuses this module's colours
-            if not Intro(self.screen, self.clock).run():
+            if not await Intro(self.screen, self.clock).run():
                 pygame.quit()
                 return
         from game.clear_panel import ClearPanel
@@ -371,3 +373,4 @@ class App:
                 self.world_map.draw()
             else:
                 self.draw()
+            await asyncio.sleep(0)   # give control back to the browser each frame (pygbag); harmless on desktop
