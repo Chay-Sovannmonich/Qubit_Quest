@@ -1,12 +1,3 @@
-"""Start Qubit Quest.
-
-    python main.py              # start at the first level
-    python main.py --level 3-1  # jump to a level
-    python main.py --no-intro   # skip the title screen
-
-The game also runs in the browser via pygbag (see README). The game loop is async so the
-browser gets control back every frame. Keep nothing after the asyncio.run(main()) line.
-"""
 import numpy  # noqa: F401  imported first: pygbag needs numpy loaded before other packages
 import argparse
 import asyncio
@@ -32,4 +23,4 @@ async def main():
 
 
 asyncio.run(main())
-# don't put anything after this line
+
